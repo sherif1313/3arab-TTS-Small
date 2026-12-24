@@ -1,1 +1,74 @@
 
+#!/usr/bin/env bash
+set -euo pipefail
+
+SERVER="${POCKET_TTS_SERVER:-http://127.0.0.1:8000/tts}"
+CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/3arab-tts-small"
+PIDFILE="$CACHE/reader.pid"
+mkdir -p "$CACHE"
+
+notify() {
+    command -v notify-send >/dev/null 2>&1 && notify-send "3arab TTS Small" "$1" || true
+}
+
+stop_reader() {
+    if [[ -f "$PIDFILE" ]]; then
+        pid="$(cat "$PIDFILE" 2>/dev/null || true)"
+        if [[ "$pid" =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null; then
+            kill "$pid" 2>/dev/null || true
+        fi
+        rm -f "$PIDFILE"
+    fi
+}
+
+if [[ "${1:-}" == "stop" ]]; then
+    stop_reader
+    exit 0
+fi
+
+stop_reader
+
+selection=""
+if [[ "${XDG_SESSION_TYPE:-}" == "wayland" ]] || [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
+    if command -v wl-paste >/dev/null 2>&1; then
+        selection="$(wl-paste --primary --no-newline 2>/dev/null || true)"
+    fi
+fi
+if [[ -z "${selection//[[:space:]]/}" ]] && command -v xclip >/dev/null 2>&1; then
+    selection="$(xclip -o -selection primary 2>/dev/null || true)"
+fi
+
+if [[ -z "${selection//[[:space:]]/}" ]]; then
+    notify "حدد نصاً بالماوس أولاً. في Wayland تأكد من دعم PRIMARY selection وتثبيت wl-clipboard."
+    exit 1
+fi
+
+audio="$(mktemp "$CACHE/speech-XXXXXX.wav")"
+if ! curl -fsS --connect-timeout 3 --max-time 180 "$SERVER" \
+    -F "text=$selection" \
+    -F "teacher_force_previous_chunk=false" \
+    -o "$audio"; then
+    rm -f "$audio"
+    notify "تعذر الاتصال بخادم 3arab TTS Small على $SERVER"
+    exit 1
+fi
+
+# Prefer mpv; fall back to ALSA aplay when mpv is not installed.
+if command -v mpv >/dev/null 2>&1; then
+    mpv --no-terminal --really-quiet "$audio" &
+    pid=$!
+elif command -v aplay >/dev/null 2>&1; then
+    aplay -q "$audio" &
+    pid=$!
+else
+    rm -f "$audio"
+    notify "يلزم تثبيت mpv أو aplay لتشغيل الصوت."
+    exit 1
+fi
+
+printf '%s\n' "$pid" > "$PIDFILE"
+wait "$pid" || true
+rm -f "$audio"
+if [[ -f "$PIDFILE" ]] && [[ "$(cat "$PIDFILE" 2>/dev/null || true)" == "$pid" ]]; then
+    rm -f "$PIDFILE"
+fi
