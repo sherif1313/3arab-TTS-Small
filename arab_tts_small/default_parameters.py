@@ -1,5 +1,5 @@
 
-DEFAULT_LANGUAGE = "english"
+DEFAULT_LANGUAGE = "arabic"
 DEFAULT_TEMPERATURE = 0.3
 DEFAULT_SAMPLER_DECODE_STEPS = 1
 DEFAULT_NOISE_CLAMP = None
@@ -11,6 +11,9 @@ MAX_TOKEN_PER_CHUNK = 50
 MAX_TOKEN_PER_CHUNK_TEACHER_FORCED = 25
 
 DEFAULT_TEXT_FOR_LANGUAGE = {
+    "arabic": (
+        "القارئ الصوتي العربي أستطيع تحويل النصوص العربية إلى كلام مسموع بسرعة"
+    ),
     "english": (
         "Hello world. I am Kyutai's Pocket TTS. "
         "I'm fast enough to run on small CPUs. "
