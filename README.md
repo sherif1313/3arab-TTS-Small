@@ -11,6 +11,12 @@ The project is designed for efficient CPU inference, streaming audio generation,
 It is an independently developed Arabic edition, not simply a renamed copy of the original Pocket TTS project.
 
 ---
+## Model and Voice Assets
+
+The pretrained Arabic model weights and assets are available on Hugging Face:
+
+- **Hugging Face Model:** [3arab-TTS-Small-v1](https://huggingface.co/sherif1313/3arab-TTS-Small-v1)
+
 
 ## Table of Contents
 
