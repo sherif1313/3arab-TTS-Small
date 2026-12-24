@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>3arab TTS Small - Streaming</title>
+    <title>3arab TTS Small - البث المباشر</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
@@ -27,53 +27,26 @@
             <textarea
                 id="text-input"
                 class="w-full border rounded p-2 dark:bg-gray-700 dark:border-gray-600"
-                placeholder="Enter your text here..."
+                placeholder="أدخل النص هنا..."
                 rows="4"
             >DEFAULT_TEXT_PROMPT</textarea>
         </div>
 
         <div class="bg-white p-4 rounded-lg shadow dark:bg-gray-800">
 <label for="voice-state-select" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-    Local Voice State:
+    الصوت المحفوظ محليًا:
 </label>
 <select
     id="voice-state-select"
     class="w-full border rounded p-2 mb-4 dark:bg-gray-700 dark:border-gray-600"
 >
-    <option value="">Default voice</option>
+    <option value="">الصوت الافتراضي</option>
 </select>
-            <label for="voice-url-input" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Optional voice URL (leave empty to use default voice):
-            </label>
-            <input
-                type="text"
-                id="voice-url-input"
-                class="w-full border rounded p-2 dark:bg-gray-700 dark:border-gray-600"
-                placeholder="hf://kyutai/tts-voices/alba-mackenna/casual.wav"
-            />
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Supports: http://, https://, or hf:// URLs.<br>
-                You can also use predefined voices (language code in parentheses):<br>
-                "alba" (en), "anna" (en), "azelma" (en), "bill_boerst" (en), "caro_davy" (en),
-                "charles" (en), "cosette" (en), "eponine" (en), "eve" (en), "fantine" (en),
-                "george" (en),  "jane" (en), "javert" (en), "jean" (en),
-                "marius" (en), "mary" (en), "michael" (en), "paul" (en),
-                "peter_yearsley" (en), "stuart_bell" (en), "vera" (en), "giovanni" (it), "lola" (es), "juergen" (de), "rafael" (pt), "estelle" (fr).
-                <br/>
-                You can find more voices in our
-                <a
-                    href="https://huggingface.co/kyutai/tts-voices"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-blue-600 dark:text-blue-400 hover:underline"
-                >
-                    voice repository</a>.
-            </p>
         </div>
 
         <div class="bg-white p-4 rounded-lg shadow dark:bg-gray-800">
             <label for="voice-wav-input" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Or upload an audio file for voice cloning:
+                أو ارفع ملفًا صوتيًا لاستنساخ الصوت:
             </label>
             <input
                 type="file"
@@ -82,62 +55,28 @@
                 accept=".wav,.mp3,.flac,.ogg,.m4a,audio/*"
             />
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Upload an audio file (WAV, MP3, FLAC, etc.) to use as voice reference. Takes precedence over voice URL.
-                For best results,
+                ارفع ملفًا صوتيًا (WAV أو MP3 أو FLAC وغيرها) لاستخدامه كمرجع للصوت. له الأولوية على رابط الصوت.
+                للحصول على أفضل نتيجة،
                 <a
                     href="https://podcast.adobe.com/en/enhance"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="text-blue-600 dark:text-blue-400 hover:underline"
-                    >clean the sample</a
+                    >تحسين جودة التسجيل</a
                 >
-                first.
+                أولاً.
             </p>
         </div>
 
-        <div class="bg-white p-4 rounded-lg shadow dark:bg-gray-800">
-    <div class="flex items-center justify-between mb-2">
-        <label for="max-tokens-input"
-               class="text-sm font-medium text-gray-700 dark:text-gray-300">
-            Maximum tokens per chunk
-        </label>
-        <span id="max-tokens-value"
-              class="text-sm font-bold text-blue-600 dark:text-blue-400">
-            50
-        </span>
-    </div>
-
-    <input
-        type="range"
-        id="max-tokens-input"
-        min="25"
-        max="150"
-        step="5"
-        value="50"
-        class="w-full cursor-pointer"
-    />
-
-    <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400">
-        <span>25</span>
-        <span>50</span>
-        <span>100</span>
-        <span>150</span>
-    </div>
-
-    <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
-        Controls the maximum number of tokens in each text chunk.
-        Default: 50.
-    </p>
-</div>
         <button
             id="generate-btn"
             class="w-full px-4 py-2 rounded text-white bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 dark:disabled:bg-gray-600 disabled:cursor-not-allowed"
         >
-            <span id="generate-text">Generate audio</span>
+            <span id="generate-text">توليد الصوت</span>
         </button>
 
         <button id="stop-btn" class="hidden w-full px-4 py-2 rounded text-white bg-red-600 hover:bg-red-700">
-            Stop
+            إيقاف
         </button>
 
         <div id="status" class="hidden">
@@ -149,10 +88,10 @@
 
         <div id="audio-section" class="hidden">
             <div class="bg-white p-4 rounded-lg shadow dark:bg-gray-800">
-                <h3 class="text-lg font-semibold mb-2">Generated Audio</h3>
+                <h3 class="text-lg font-semibold mb-2">الصوت المُولَّد</h3>
                 <audio id="audio" controls class="w-full"></audio>
                 <div class="mt-2">
-                    <a id="download-link" class="text-blue-600 dark:text-blue-400 text-sm hover:underline">Download</a>
+                    <a id="download-link" class="text-blue-600 dark:text-blue-400 text-sm hover:underline">تنزيل</a>
                 </div>
             </div>
         </div>
@@ -296,30 +235,6 @@
         // DOM elements
         const textInput = document.getElementById('text-input');
         const voiceStateSelect = document.getElementById('voice-state-select');
-        const maxTokensInput = document.getElementById('max-tokens-input');
-        const maxTokensValue = document.getElementById('max-tokens-value');
-async function loadVoiceStates() {
-    try {
-        const response = await fetch('/voices');
-        if (!response.ok) throw new Error('Failed to load voices');
-
-        const voices = await response.json();
-
-        voices.forEach(voice => {
-            const option = document.createElement('option');
-            option.value = voice;
-            option.textContent = voice;
-            voiceStateSelect.appendChild(option);
-        });
-    } catch (error) {
-        console.error('Error loading voice states:', error);
-    }
-}
-
-loadVoiceStates();
-        maxTokensInput.addEventListener('input', () => {
-           maxTokensValue.textContent = maxTokensInput.value;
-         });
         const generateBtn = document.getElementById('generate-btn');
         const generateText = document.getElementById('generate-text');
         const status = document.getElementById('status');
@@ -332,7 +247,7 @@ loadVoiceStates();
 async function loadVoiceStates() {
     try {
         const response = await fetch('/voices');
-        if (!response.ok) throw new Error('Failed to load voices');
+        if (!response.ok) throw new Error('تعذر تحميل الأصوات');
 
         const voices = await response.json();
 
@@ -376,12 +291,12 @@ loadVoiceStates();
             const text = textInput.value.trim();
 
             if (!text) {
-                showStatus('Please enter some text to generate speech.', false);
+                showStatus('يرجى إدخال نص لتوليد الكلام.', false);
                 setTimeout(hideStatus, 3000);
                 return;
             }
 
-            // Stop any currently playing audio
+            // إيقاف any currently playing audio
             if (streamingPlayer) {
                 streamingPlayer.stop();
                 streamingPlayer = null;
@@ -396,14 +311,14 @@ loadVoiceStates();
                 if (!firstAudioTime) {
                     firstAudioTime = performance.now();
                     const timeToFirstAudio = ((firstAudioTime - startTime) / 1000).toFixed(2);
-                    showStatus(`First audio in ${timeToFirstAudio}s...`, true);
+                    showStatus(`بدء الصوت خلال ${timeToFirstAudio}s...`, true);
                 }
             };
 
             // Update UI
             generateBtn.disabled = true;
-            generateText.textContent = 'Generating...';
-            showStatus('Generating speech...', true);
+            generateText.textContent = 'جارٍ التوليد...';
+            showStatus('جارٍ توليد الكلام...', true);
             audioSection.classList.add('hidden');
             stopBtn.classList.remove('hidden');
             abortController = new AbortController();
@@ -411,10 +326,7 @@ loadVoiceStates();
             try {
                 const formData = new FormData();
                 formData.append('text', text);
-                formData.append('max_tokens', maxTokensInput.value);
-
-                // Add voice URL if provided (only if no WAV file is uploaded)
-                const voiceUrl = document.getElementById('voice-url-input').value.trim();
+                formData.append('max_tokens', '50');
                 const voiceWavFile = document.getElementById('voice-wav-input').files[0];
 
                 const voiceState = voiceStateSelect.value;
@@ -423,8 +335,6 @@ if (voiceWavFile) {
     formData.append('voice_wav', voiceWavFile);
 } else if (voiceState) {
     formData.append('voice_state', voiceState);
-} else if (voiceUrl) {
-    formData.append('voice_url', voiceUrl);
 }
 
                 const ttsEndpoint = `${window.location.pathname.replace(/\/+$/, '')}/tts`;
@@ -436,7 +346,7 @@ if (voiceWavFile) {
                 });
 
                 if (!response.ok) {
-                    throw new Error(`Server error: ${response.status}`);
+                    throw new Error(`خطأ في الخادم: ${response.status}`);
                 }
 
                 // Clone the response for both streaming and blob collection
@@ -470,7 +380,7 @@ if (voiceWavFile) {
                 const totalTime = ((performance.now() - startTime) / 1000).toFixed(2);
                 currentAudioBlob = blob;
 
-                // Hide Stop once the streamed audio has finished playing
+                // Hide إيقاف once the streamed audio has finished playing
                 const player = streamingPlayer;
                 player.onDrained = () => {
                     if (streamingPlayer === player) stopBtn.classList.add('hidden');
@@ -486,10 +396,10 @@ if (voiceWavFile) {
                     const audioDuration = audio.duration;
                     const speedRatio = (audioDuration / parseFloat(totalTime)).toFixed(1);
 
-                    const timeToFirst = firstAudioTime ? ((firstAudioTime - startTime) / 1000).toFixed(2) : 'N/A';
+                    const timeToFirst = firstAudioTime ? ((firstAudioTime - startTime) / 1000).toFixed(2) : 'غير متاح';
 
                     showStatus(
-                        `✨ First audio: ${timeToFirst}s | Total: ${totalTime}s | ${speedRatio}x faster than real-time`,
+                        `✨ بدء الصوت: ${timeToFirst}s | المدة الإجمالية: ${totalTime}s | ${speedRatio}x أسرع من الزمن الحقيقي`,
                         false
                     );
                 });
@@ -502,12 +412,12 @@ if (voiceWavFile) {
                 if (error.name === 'AbortError') return;
                 console.error('Error generating audio:', error);
                 stopBtn.classList.add('hidden');
-                showStatus(`Error: ${error.message}`, false);
+                showStatus(`خطأ: ${error.message}`, false);
                 setTimeout(hideStatus, 3000);
             } finally {
                 // Re-enable button
                 generateBtn.disabled = false;
-                generateText.textContent = 'Generate Audio';
+                generateText.textContent = 'توليد الصوت';
             }
         }
 
