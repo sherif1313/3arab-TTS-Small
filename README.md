@@ -7,7 +7,7 @@ Arabic TTS inference environment (code, configs, tokenizer).
 
 
 
-The Arabic model weights (~9 GB) are **not** included in this repository.
+The Arabic model weights (~430 MB) are **not** included in this repository.
 Download them separately to:
 ## Quick start
 
