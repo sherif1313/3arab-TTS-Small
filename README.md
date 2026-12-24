@@ -152,30 +152,27 @@ Consequently, the original model's weights and tokenizer should not be mixed wit
 
 A GPU is not required for CPU inference.
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/sherif1313/3arab-TTS-Small.git
 cd 3arab-TTS-Small
 ```
-
-### 2. Install Python 3.12
-
-```bash
-uv python install 3.12
-```
-
-### 3. Create an Independent Virtual Environment
+## For inference only (recommended — skips development dependencies):
 
 ```bash
-uv venv --python 3.12 .venv
-```
 
-### 4. Install Project Dependencies
+uv sync --frozen --no-dev --extra audio
+
+```
+## And note if user wants full dev env for training
 
 ```bash
-uv sync --locked
+
+uv sync --frozen
+
 ```
+
 
 The project uses its own `.venv` directory to isolate its Python dependencies from other projects and system-wide packages.
 
