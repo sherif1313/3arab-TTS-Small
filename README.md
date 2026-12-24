@@ -230,6 +230,32 @@ The exact model and voice files depend on the published release.
 Do not replace Arabic model assets with original Kyutai assets unless the corresponding configuration explicitly supports them.
 
 ---
+### Command-Line Audio Generation
+
+You can generate Arabic speech using either CPU or GPU with `uv run`.
+
+**CPU Inference:**
+```bash
+uv run python -m arab_tts_small.main generate \
+  --config configs/inference_arabic.yaml \
+  --text "السلام عليكم هذا اختبار للنموذج العربي." \
+  --device cpu \
+  --output-path test_cpu.wav
+```
+
+**GPU Inference (CUDA):**
+```bash
+uv run python -m arab_tts_small.main generate \
+  --config configs/inference_arabic.yaml \
+  --text "السلام عليكم هذا اختبار للنموذج العربي." \
+  --device cuda \
+  --output-path test_cuda.wav
+```
+
+**Notes:**
+- CPU inference does not require an NVIDIA GPU.
+- GPU inference requires a compatible NVIDIA GPU and CUDA-enabled PyTorch.
+- `uv run` automatically runs the command using the project's environment.
 
 ## Running the Server
 
