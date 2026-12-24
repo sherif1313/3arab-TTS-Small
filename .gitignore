@@ -1,0 +1,33 @@
+# النماذج والأوزان (ترفع على HuggingFace Hub)
+models/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx
+*.ckpt
+
+# مخرجات الاختبار
+test_step*.wav
+*.wav
+!voices/*.wav
+!voice_samples/*.wav
+
+# نسخ احتياطية وأرشيف
+*.backup*
+_unused/
+
+# بيئات وذاكرة بايثون
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+uv-cache/
+
+# سجلات وبيئة محلية
+*.log
+.env
+.env.*
+.DS_Store
+*.bak
+*.orig
