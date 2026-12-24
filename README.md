@@ -21,6 +21,7 @@ It is an independently developed Arabic edition, not simply a renamed copy of th
 - [Installation](#installation)
 - [Model and Voice Assets](#model-and-voice-assets)
 - [Running the Server](#running-the-server)
+- [Command-Line Audio Generation](#command-line-audio-generation)
 - [Voice Cloning](#voice-cloning)
 - [Streaming Architecture](#streaming-architecture)
 - [Arabic Language Processing](#arabic-language-processing)
@@ -31,7 +32,6 @@ It is an independently developed Arabic edition, not simply a renamed copy of th
 - [Known Limitations](#known-limitations)
 - [For Developers and Researchers](#for-developers-and-researchers)
 - [Acknowledgements](#acknowledgements)
-
 ---
 
 ## Features
