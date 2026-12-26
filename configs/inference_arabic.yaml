@@ -1,5 +1,5 @@
 
-weights_path: sherif1313/3arab-TTS-Small-v1
+weights_path: hf://sherif1313/3arab-TTS-Small-v1/model.safetensors
 weights_path_without_voice_cloning: null
 default_temperature: 0.3
 
